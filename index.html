@@ -3,7 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayank | Data Analyst &amp; Business Analyst Portfolio</title>
+    <title>Mayank | Data Analyst &amp; Business Analyst Portfolio</title>
+  <meta name="description" content="Portfolio of Mayank, a Data &amp; Business Analyst with 2+ years of experience in aviation claims investigation, KYC compliance, Excel, Power BI, MySQL, and Python. Explore 13 GitHub case studies and download the resume." />
+  <meta name="keywords" content="Mayank, Data Analyst, Business Analyst, Power BI, Excel, MySQL, Python, Pandas, NumPy, Portfolio, Rewari, Gurugram, India" />
+  <meta name="author" content="Mayank" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mayank422197.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mayank | Data Analyst &amp; Business Analyst Portfolio" />
+  <meta property="og:description" content="2+ years of experience in claims investigation, KYC verification &amp; analytics. Explore 13 structured case studies across Excel, Power BI, MySQL, Pandas, NumPy &amp; Python." />
+  <meta property="og:url" content="https://mayank422197.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mayank | Data Analyst &amp; Business Analyst Portfolio" />
+  <meta name="twitter:description" content="Data &amp; Business Analyst portfolio with 13 GitHub-linked case studies across Excel, Power BI, MySQL, and Python." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mayank",
+    "jobTitle": "Data Analyst & Business Analyst",
+    "url": "https://mayank422197.github.io/",
+    "email": "mailto:Mayankmanasavi@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rewari",
+      "addressRegion": "Haryana",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://github.com/Mayank422197",
+      "https://www.linkedin.com/in/mayank-jangid-3637173a8"
+    ]
+  }
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
@@ -107,9 +139,64 @@
     .modal-panel-animate {
       animation: modalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    /* Accessibility: keyboard focus rings & toggle modes */
+    :focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    html.a11y-large-text {
+      font-size: 112.5%;
+    }
+    body.a11y-high-contrast {
+      background-color: #ffffff;
+      color: #020617;
+    }
+    body.a11y-high-contrast .text-slate-500,
+    body.a11y-high-contrast .text-slate-400 {
+      color: #334155 !important;
+    }
+    body.a11y-high-contrast .text-slate-600 {
+      color: #0f172a !important;
+    }
+    body.a11y-high-contrast .border-slate-200,
+    body.a11y-high-contrast .border-slate-200\/90,
+    body.a11y-high-contrast .border-slate-200\/80 {
+      border-color: #64748b !important;
+    }
+
+    /* Subtle Custom Cursor (desktop fine pointers only) */
+    @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      #cursorRing {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 9999px;
+        border: 1.5px solid rgba(37, 99, 235, 0.35);
+        pointer-events: none;
+        z-index: 60;
+        transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+        transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+        opacity: 0;
+      }
+      #cursorRing.cursor-active {
+        opacity: 1;
+      }
+      #cursorRing.cursor-hover {
+        width: 42px;
+        height: 42px;
+        border-color: rgba(37, 99, 235, 0.6);
+        background-color: rgba(37, 99, 235, 0.06);
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-sky-900 overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-blue-600 focus:text-white focus:font-semibold focus:shadow-lg">
+    Skip to main content
+  </a>
+  <div id="cursorRing" aria-hidden="true"></div>
 
   <!-- Top Scroll Progress Indicator -->
   <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
@@ -146,11 +233,17 @@
         </nav>
 
         <!-- Desktop Right Actions -->
-        <div class="hidden md:flex items-center gap-2.5">
-          <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="w-10 h-10 rounded-xl bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 hover:border-slate-900 flex items-center justify-center transition-all" title="github.com/Mayank422197">
-            <i class="fa-brands fa-github text-lg"></i>
+        <div class="hidden md:flex items-center gap-2">
+          <button onclick="copyProfileLink()" aria-label="Copy Portfolio Link" class="w-9 h-9 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-blue-700 border border-slate-200 hover:border-blue-300 flex items-center justify-center transition-all" title="Copy portfolio link">
+            <i class="fa-solid fa-link text-sm"></i>
+          </button>
+          <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="w-9 h-9 rounded-xl bg-slate-50 hover:bg-[#0A66C2] text-slate-700 hover:text-white border border-slate-200 hover:border-[#0A66C2] flex items-center justify-center transition-all" title="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin-in text-base"></i>
           </a>
-          <a href="#contact" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-md shadow-blue-600/20">
+          <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 hover:border-slate-900 flex items-center justify-center transition-all" title="github.com/Mayank422197">
+            <i class="fa-brands fa-github text-base"></i>
+          </a>
+          <a href="#contact" class="ml-1 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all shadow-md shadow-blue-600/20">
             Hire / Connect
           </a>
         </div>
@@ -168,13 +261,16 @@
       <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-blue-700 font-medium">Portfolio Case Studies (13)</a>
       <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-blue-700 font-medium">Technical &amp; Domain Skills</a>
       <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-blue-700 font-medium">Experience &amp; Education</a>
+      <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-[#0A66C2] font-medium"><i class="fa-brands fa-linkedin mr-2 text-[#0A66C2]"></i>LinkedIn Profile</a>
       <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 font-medium"><i class="fa-brands fa-github mr-2"></i>GitHub (Mayank422197)</a>
+      <button onclick="copyProfileLink(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full text-left px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 font-medium"><i class="fa-solid fa-link mr-2 text-blue-600"></i>Copy Portfolio Link</button>
       <button onclick="downloadResumePDF(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full px-4 py-3 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-center flex items-center justify-center gap-2"><i class="fa-solid fa-file-pdf"></i>Download Resume (PDF)</button>
       <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-center mt-2">Contact Mayank</a>
     </div>
   </header>
 
   <!-- HERO SECTION -->
+  <main id="main-content">
   <section id="hero" class="relative min-h-screen pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-36 lg:pb-28 flex items-center overflow-hidden bg-white">
     <!-- Architectural Grid + Interactive Node Network Canvas -->
     <div class="absolute inset-0 bg-dot-grid opacity-45 pointer-events-none"></div>
@@ -219,6 +315,13 @@
               <i class="fa-brands fa-github"></i> github.com/Mayank422197
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
             </a>
+            <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0A66C2] hover:bg-[#084e96] text-white transition-all shadow-sm">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
+            </a>
+            <button onclick="copyProfileLink()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-700 transition-all cursor-pointer" title="Copy https://mayank422197.github.io/">
+              <i class="fa-solid fa-share-nodes text-blue-600"></i> Share Link
+            </button>
           </div>
 
           <!-- Action Buttons -->
@@ -294,7 +397,7 @@
             <i class="fa-solid fa-shield-halved text-blue-700 group-hover:scale-110 transition-transform"></i>
           </div>
           <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
-            <span class="kpi-counter" data-target="2">0</span>+ <span class="text-lg font-semibold text-blue-700">Yrs</span>
+            <span class="kpi-counter" data-target="2">2</span>+ <span class="text-lg font-semibold text-blue-700">Yrs</span>
           </div>
           <p class="text-xs text-slate-500 mt-1.5">Claims, KYC &amp; Compliance Operations</p>
         </div>
@@ -305,7 +408,7 @@
             <i class="fa-solid fa-layer-group text-sky-600 group-hover:scale-110 transition-transform"></i>
           </div>
           <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
-            <span class="kpi-counter" data-target="6">0</span> <span class="text-lg font-semibold text-sky-600">Specialties</span>
+            <span class="kpi-counter" data-target="6">6</span> <span class="text-lg font-semibold text-sky-600">Specialties</span>
           </div>
           <p class="text-xs text-slate-500 mt-1.5">Excel, Power BI, MySQL, Pandas, NumPy, Apps</p>
         </div>
@@ -316,7 +419,7 @@
             <i class="fa-brands fa-github text-teal-600 group-hover:scale-110 transition-transform"></i>
           </div>
           <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
-            <span class="kpi-counter" data-target="13">0</span> <span class="text-lg font-semibold text-teal-600">Case Studies</span>
+            <span class="kpi-counter" data-target="13">13</span> <span class="text-lg font-semibold text-teal-600">Case Studies</span>
           </div>
           <p class="text-xs text-slate-500 mt-1.5">Connected to Public Repositories</p>
         </div>
@@ -401,6 +504,27 @@
       <!-- Projects Grid -->
       <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
         <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Compact Live GitHub Activity Widget -->
+      <div class="reveal mt-12 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center text-sm">
+              <i class="fa-brands fa-github"></i>
+            </span>
+            <div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-tight">Recent Public GitHub Activity</h3>
+              <p class="font-mono text-[11px] text-slate-500">Live feed from @Mayank422197</p>
+            </div>
+          </div>
+          <a href="https://github.com/Mayank422197?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-blue-600 hover:text-blue-800 hover:underline">
+            View all 13 repos <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+        <div id="githubActivityList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-white border border-slate-200/80 text-slate-500 font-mono">Loading latest public activity…</div>
+        </div>
       </div>
     </div>
   </section>
@@ -736,6 +860,22 @@
                 </span>
               </a>
 
+              <!-- LinkedIn Card -->
+              <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" class="w-full p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-[#0A66C2]/50 transition-all flex items-center justify-between text-left group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center">
+                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-mono text-slate-500 block">LINKEDIN</span>
+                    <span class="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-[#0A66C2] transition-colors">linkedin.com/in/mayank-jangid</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-600 group-hover:text-[#0A66C2] group-hover:border-blue-200">
+                  <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Open
+                </span>
+              </a>
+
               <!-- Location Card -->
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3.5">
                 <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
@@ -794,18 +934,24 @@
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer class="py-8 border-t border-slate-200 bg-white text-center sm:text-left">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
       <div>
         © 2026 <span class="text-slate-900 font-semibold">Mayank</span> • Data &amp; Business Analytics Portfolio.
       </div>
-      <div class="flex items-center gap-4">
-        <span>Rewari, Haryana</span>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1.5">
+        <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" class="text-[#0A66C2] hover:underline font-medium">LinkedIn</a>
         <span>•</span>
-        <button onclick="downloadResumePDF()" class="text-blue-600 hover:underline font-medium">Download Resume (PDF)</button>
+        <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-medium">GitHub (13 Repos)</a>
         <span>•</span>
-        <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-medium">13 GitHub Case Studies</a>
+        <button onclick="downloadResumePDF()" class="text-blue-600 hover:underline font-medium">Resume (PDF)</button>
+        <span>•</span>
+        <button onclick="copyProfileLink()" class="text-slate-600 hover:text-blue-600 hover:underline font-medium">Copy Link</button>
+        <span>•</span>
+        <button onclick="toggleShortcutsModal()" class="text-slate-500 hover:text-slate-800 font-medium" title="Keyboard shortcuts (?)">Shortcuts (?)</button>
       </div>
     </div>
   </footer>
@@ -825,10 +971,56 @@
     </div>
   </div>
 
-  <!-- Back to Top Button -->
-  <button id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" class="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg text-slate-700 hover:text-blue-600 hover:border-blue-300 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
-    <i class="fa-solid fa-arrow-up text-sm"></i>
-  </button>
+  <!-- Floating Utility Controls (Accessibility, Shortcuts, Back to Top) -->
+  <div class="fixed bottom-5 left-4 sm:left-5 z-40 flex items-center gap-2">
+    <button id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" title="Back to top" class="w-10 h-10 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg text-slate-700 hover:text-blue-600 hover:border-blue-300 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+      <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+    <div class="relative">
+      <button id="a11yToggleBtn" onclick="toggleA11yMenu()" aria-label="Accessibility controls" aria-expanded="false" title="Accessibility controls" class="w-10 h-10 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg text-slate-700 hover:text-blue-600 hover:border-blue-300 flex items-center justify-center transition-all">
+        <i class="fa-solid fa-universal-access text-base"></i>
+      </button>
+      <div id="a11yMenu" class="hidden absolute bottom-12 left-0 w-56 p-3 rounded-2xl bg-white border border-slate-200 shadow-2xl space-y-2 text-xs">
+        <div class="font-mono font-bold text-[11px] text-slate-500 uppercase tracking-wider px-1">Accessibility</div>
+        <button onclick="toggleHighContrast()" id="btnHighContrast" class="w-full px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left font-medium text-slate-800 flex items-center justify-between">
+          <span>High Contrast</span>
+          <span class="font-mono text-[10px] text-slate-500" id="statusContrast">Off</span>
+        </button>
+        <button onclick="toggleLargeText()" id="btnLargeText" class="w-full px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left font-medium text-slate-800 flex items-center justify-between">
+          <span>Larger Text</span>
+          <span class="font-mono text-[10px] text-slate-500" id="statusText">Off</span>
+        </button>
+        <button onclick="toggleShortcutsModal(); toggleA11yMenu();" class="w-full px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100/70 border border-blue-200 text-left font-medium text-blue-700 flex items-center justify-between">
+          <span>Keyboard Shortcuts</span>
+          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white border border-blue-200">?</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4 modal-panel-animate">
+      <div class="flex items-center justify-between">
+        <h3 id="shortcutsTitle" class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-keyboard text-blue-600"></i> Keyboard Shortcuts
+        </h3>
+        <button onclick="toggleShortcutsModal()" aria-label="Close shortcuts" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="space-y-2 text-xs sm:text-sm">
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Search projects</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">/</kbd></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Profile / KPIs</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">1</kbd></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Case Studies (13)</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">2</kbd></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Skills Matrix</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">3</kbd></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Experience &amp; Education</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">4</kbd></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Contact section</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">C</kbd></div>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Download Resume PDF</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">R</kbd></div>
+        <div class="flex items-center justify-between py-1.5"><span class="text-slate-600">Close modal / navigate</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">Esc / ← →</kbd></div>
+      </div>
+    </div>
+  </div>
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
@@ -1789,26 +1981,35 @@
     // =========================================================================
     function animateCounters() {
       const counters = document.querySelectorAll('.kpi-counter');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      counters.forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        if (!Number.isNaN(target)) el.textContent = target;
+      });
+      if (reduced || !('IntersectionObserver' in window)) return;
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             const el = entry.target;
             const target = parseInt(el.dataset.target, 10);
-            let current = 0;
-            const step = Math.max(1, Math.ceil(target / 24));
-            const timer = setInterval(() => {
-              current += step;
-              if (current >= target) {
-                el.textContent = target;
-                clearInterval(timer);
+            const duration = 650;
+            const start = performance.now();
+            function tick(now) {
+              const p = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.max(0, Math.round(target * eased));
+              if (p < 1) {
+                requestAnimationFrame(tick);
               } else {
-                el.textContent = current;
+                el.textContent = target;
               }
-            }, 35);
+            }
+            requestAnimationFrame(tick);
             observer.unobserve(el);
           }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.1 });
 
       counters.forEach(c => observer.observe(c));
     }
@@ -1969,6 +2170,167 @@
       rafId = requestAnimationFrame(draw);
     }
 
+
+    // =========================================================================
+    // 9. COPY LINK, ACCESSIBILITY, SHORTCUTS, CUSTOM CURSOR & GITHUB ACTIVITY
+    // =========================================================================
+    function copyProfileLink() {
+      copyText('https://mayank422197.github.io/', 'Portfolio link');
+    }
+
+    function toggleA11yMenu() {
+      const menu = document.getElementById('a11yMenu');
+      const btn = document.getElementById('a11yToggleBtn');
+      const hidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!hidden));
+    }
+
+    function toggleHighContrast() {
+      const active = document.body.classList.toggle('a11y-high-contrast');
+      document.getElementById('statusContrast').textContent = active ? 'On' : 'Off';
+      showToast(`High contrast ${active ? 'enabled' : 'disabled'}`);
+    }
+
+    function toggleLargeText() {
+      const active = document.documentElement.classList.toggle('a11y-large-text');
+      document.getElementById('statusText').textContent = active ? 'On' : 'Off';
+      showToast(`Larger text ${active ? 'enabled' : 'disabled'}`);
+    }
+
+    function toggleShortcutsModal() {
+      const modal = document.getElementById('shortcutsModal');
+      const isHidden = modal.classList.contains('hidden');
+      if (isHidden) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function initCustomCursor() {
+      const ring = document.getElementById('cursorRing');
+      if (!ring) return;
+      const isFine = window.matchMedia('(pointer: fine)').matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!isFine || reduced) return;
+
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      document.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        ring.classList.add('cursor-active');
+        const overInteractive = e.target.closest('a, button, input, select, textarea, [onclick]');
+        ring.classList.toggle('cursor-hover', Boolean(overInteractive));
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => ring.classList.remove('cursor-active'));
+
+      function loop() {
+        rx += (mx - rx) * 0.22;
+        ry += (my - ry) * 0.22;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function initKeyboardShortcuts() {
+      const scModal = document.getElementById('shortcutsModal');
+      if (scModal) {
+        scModal.addEventListener('click', (e) => {
+          if (e.target.id === 'shortcutsModal') toggleShortcutsModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
+        if (e.key === 'Escape') {
+          if (scModal && !scModal.classList.contains('hidden')) toggleShortcutsModal();
+          const a11yMenu = document.getElementById('a11yMenu');
+          if (a11yMenu && !a11yMenu.classList.contains('hidden')) toggleA11yMenu();
+          return;
+        }
+        if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === '/') {
+          e.preventDefault();
+          const input = document.getElementById('projectSearchInput');
+          if (input) {
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => input.focus(), 200);
+          }
+        } else if (e.key === '?') {
+          e.preventDefault();
+          toggleShortcutsModal();
+        } else if (e.key === '1') {
+          document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === '2') {
+          document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === '3') {
+          document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === '4') {
+          document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key.toLowerCase() === 'c') {
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key.toLowerCase() === 'r') {
+          downloadResumePDF();
+        }
+      });
+    }
+
+    async function loadGitHubActivity() {
+      const container = document.getElementById('githubActivityList');
+      if (!container) return;
+
+      const renderFallback = () => {
+        container.innerHTML = `
+          <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 lg:col-span-4 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-300 transition-all flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <i class="fa-brands fa-github text-xl text-slate-800"></i>
+              <div>
+                <div class="font-semibold text-slate-900">13 Public Analytics Repositories on GitHub</div>
+                <div class="text-[11px] font-mono text-slate-500">Excel • Power BI • MySQL • Pandas • NumPy • Python Apps</div>
+              </div>
+            </div>
+            <span class="font-mono text-xs text-blue-600 font-semibold shrink-0">Open Profile →</span>
+          </a>`;
+      };
+
+      try {
+        const res = await fetch('https://api.github.com/users/Mayank422197/events/public?per_page=8');
+        if (!res.ok) throw new Error('GitHub API unavailable');
+        const events = await res.json();
+        const picked = (Array.isArray(events) ? events : []).slice(0, 4);
+        if (!picked.length) return renderFallback();
+
+        const labelMap = {
+          PushEvent: 'Pushed code to',
+          CreateEvent: 'Created',
+          PublicEvent: 'Published',
+          WatchEvent: 'Starred',
+          ForkEvent: 'Forked',
+          IssuesEvent: 'Updated issue in',
+          PullRequestEvent: 'Pull request in'
+        };
+
+        container.innerHTML = picked.map(ev => {
+          const repoFull = ev.repo && ev.repo.name ? ev.repo.name : 'Mayank422197';
+          const repoShort = repoFull.split('/').pop();
+          const action = labelMap[ev.type] || 'Updated';
+          const dateStr = ev.created_at ? new Date(ev.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
+          return `
+            <a href="https://github.com/${repoFull}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-sm transition-all flex flex-col justify-between gap-1.5">
+              <div class="font-mono text-[10px] text-blue-600 font-semibold uppercase tracking-wide">${action}</div>
+              <div class="font-semibold text-slate-900 truncate" title="${repoFull}">${repoShort}</div>
+              <div class="font-mono text-[10px] text-slate-400">${dateStr}</div>
+            </a>`;
+        }).join('');
+      } catch (err) {
+        renderFallback();
+      }
+    }
+
     // Initialize on DOM load
     window.addEventListener('DOMContentLoaded', () => {
       renderProjects();
@@ -1977,6 +2339,9 @@
       initScrollReveal();
       initScrollEffects();
       initScrollSpy();
+      initCustomCursor();
+      initKeyboardShortcuts();
+      loadGitHubActivity();
       initNetworkCanvas();
     });
   </script>
