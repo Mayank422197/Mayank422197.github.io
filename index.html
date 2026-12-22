@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mayank | Data Analyst &amp; Business Analyst Portfolio</title>
+      <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='white'%3EM.%3C/text%3E%3C/svg%3E" />
+  <title>Mayank | Data Analyst &amp; Business Analyst Portfolio</title>
   <meta name="description" content="Portfolio of Mayank, a Data &amp; Business Analyst with 2+ years of experience in aviation claims investigation, KYC compliance, Excel, Power BI, MySQL, and Python. Explore 13 GitHub case studies and download the resume." />
   <meta name="keywords" content="Mayank, Data Analyst, Business Analyst, Power BI, Excel, MySQL, Python, Pandas, NumPy, Portfolio, Rewari, Gurugram, India" />
   <meta name="author" content="Mayank" />
@@ -190,6 +191,107 @@
         background-color: rgba(37, 99, 235, 0.06);
       }
     }
+    /* Subtle animated underline for desktop nav links */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.nav-active::after {
+      width: 100%;
+    }
+
+    /* Typing cursor animation */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: #2563eb;
+      margin-left: 2px;
+      vertical-align: -0.15em;
+      animation: blinkCaret 0.9s step-end infinite;
+    }
+
+    /* Mobile drawer smooth transition */
+    #mobileMenu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-6px);
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, transform 0.25s ease;
+    }
+    #mobileMenu.menu-open {
+      max-height: 560px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassy pastel gradient mesh orbs (subtle, light mode) */
+    .mesh-orb {
+      filter: blur(72px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Smooth button micro-interaction */
+    .btn-lift {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-lift:hover {
+      transform: translateY(-2px);
+    }
+    .btn-lift:active {
+      transform: translateY(0);
+    }
+
+    /* Print-friendly resume/portfolio mode */
+    @media print {
+      header, #scrollProgressBar, #cursorRing, #toastContainer, #backToTopBtn, #a11yToggleBtn, #a11yMenu, #shortcutsModal, #projectModal, #certModal, #pageLoader, #networkCanvas, .scroll-down-indicator {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+        break-inside: avoid;
+      }
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 9px;
+        color: #64748b;
+      }
+    }
+
+    /* Brief page loader */
+    #pageLoader {
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #pageLoader.loader-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-sky-100 selection:text-sky-900 overflow-x-hidden">
@@ -197,6 +299,15 @@
     Skip to main content
   </a>
   <div id="cursorRing" aria-hidden="true"></div>
+  <!-- Subtle Page Loader -->
+  <div id="pageLoader" class="fixed inset-0 z-[80] bg-white flex flex-col items-center justify-center gap-3" aria-hidden="true">
+    <div class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center font-display font-extrabold text-white text-xl shadow-lg shadow-blue-600/25 animate-pulse">
+      M<span class="text-blue-200">.</span>
+    </div>
+    <div class="w-28 h-1 rounded-full bg-slate-100 overflow-hidden">
+      <div class="h-full w-1/2 bg-gradient-to-r from-blue-600 to-teal-500 rounded-full animate-pulse"></div>
+    </div>
+  </div>
 
   <!-- Top Scroll Progress Indicator -->
   <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
@@ -217,7 +328,10 @@
           </div>
           <div>
             <span class="font-display font-bold text-lg tracking-tight text-slate-900 block leading-none">MAYANK</span>
-            <span class="font-mono text-[10px] text-blue-600 font-semibold tracking-widest uppercase mt-0.5 block">Data &amp; Business Analyst</span>
+            <span class="font-mono text-[10px] text-teal-700 font-semibold tracking-wide mt-0.5 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Open to Opportunities
+            </span>
           </div>
         </a>
 
@@ -256,15 +370,15 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+    <div id="mobileMenu" class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 px-4 space-y-2 shadow-xl">
       <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-blue-700 font-medium">Profile &amp; Impact</a>
       <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-blue-700 font-medium">Portfolio Case Studies (13)</a>
       <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-blue-700 font-medium">Technical &amp; Domain Skills</a>
       <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-blue-700 font-medium">Experience &amp; Education</a>
       <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-blue-50 hover:text-[#0A66C2] font-medium"><i class="fa-brands fa-linkedin mr-2 text-[#0A66C2]"></i>LinkedIn Profile</a>
       <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 font-medium"><i class="fa-brands fa-github mr-2"></i>GitHub (Mayank422197)</a>
-      <button onclick="copyProfileLink(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full text-left px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 font-medium"><i class="fa-solid fa-link mr-2 text-blue-600"></i>Copy Portfolio Link</button>
-      <button onclick="downloadResumePDF(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full px-4 py-3 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-center flex items-center justify-center gap-2"><i class="fa-solid fa-file-pdf"></i>Download Resume (PDF)</button>
+      <button onclick="copyProfileLink(); document.getElementById('mobileMenu').classList.remove('menu-open');" class="w-full text-left px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 font-medium"><i class="fa-solid fa-link mr-2 text-blue-600"></i>Copy Portfolio Link</button>
+      <button onclick="downloadResumePDF(); document.getElementById('mobileMenu').classList.remove('menu-open');" class="w-full px-4 py-3 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 font-semibold text-center flex items-center justify-center gap-2"><i class="fa-solid fa-file-pdf"></i>Download Resume (PDF)</button>
       <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-center mt-2">Contact Mayank</a>
     </div>
   </header>
@@ -276,17 +390,25 @@
     <div class="absolute inset-0 bg-dot-grid opacity-45 pointer-events-none"></div>
     <canvas id="networkCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
     <!-- Refined Ambient Glows -->
-    <div class="absolute -top-32 left-1/4 w-[420px] h-[420px] bg-sky-100/60 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 right-1/4 w-[380px] h-[380px] bg-teal-50/80 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="mesh-orb absolute -top-28 -left-16 w-[440px] h-[440px] bg-gradient-to-br from-slate-200 via-blue-100 to-sky-100 rounded-full"></div>
+    <div class="mesh-orb absolute bottom-0 right-0 w-[400px] h-[400px] bg-gradient-to-tl from-slate-200/80 via-teal-50 to-indigo-50 rounded-full"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
         <!-- Left Column: Narrative & CTAs -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-mono font-semibold text-slate-700 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse-soft"></span>
-            <span>OPEN TO DATA ANALYST &amp; BUSINESS ANALYST ROLES • REWARI / GURUGRAM / REMOTE</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-mono font-semibold text-slate-700 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-soft"></span>
+              <span>Open to Opportunities</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50/80 border border-blue-200 text-xs font-mono font-semibold text-blue-700">
+              <span id="typingRole">Data Analyst</span><span class="typing-caret" aria-hidden="true"></span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-mono text-slate-600">
+              <i class="fa-solid fa-location-dot text-blue-600"></i> India
+            </span>
           </div>
 
           <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] tracking-tight text-slate-900 leading-[1.08]">
@@ -326,10 +448,10 @@
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#projects" class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/25 transition-all flex items-center gap-2">
+            <a href="#projects" class="btn-lift w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/25 transition-all flex items-center gap-2">
               <i class="fa-solid fa-chart-line"></i> Explore Case Studies (13)
             </a>
-            <button onclick="downloadResumePDF()" class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-slate-900/15 transition-all flex items-center gap-2">
+            <button onclick="downloadResumePDF()" class="btn-lift w-full sm:w-auto justify-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-slate-900/15 transition-all flex items-center gap-2">
               <i class="fa-solid fa-file-arrow-down"></i> Download Resume (PDF)
             </button>
             <a href="#experience" class="w-full sm:w-auto justify-center px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 hover:border-slate-400 font-semibold text-sm sm:text-base transition-all flex items-center gap-2 shadow-sm">
@@ -385,6 +507,12 @@
 
       </div>
     </div>
+    <a href="#about" aria-label="Scroll down to profile summary" class="scroll-down-indicator hidden sm:flex flex-col items-center gap-1.5 absolute bottom-5 left-1/2 -translate-x-1/2 text-slate-400 hover:text-blue-600 transition-colors">
+      <span class="font-mono text-[10px] uppercase tracking-widest">Scroll</span>
+      <span class="w-5 h-8 rounded-full border-2 border-current flex items-start justify-center p-1">
+        <span class="w-1 h-1.5 rounded-full bg-current animate-bounce"></span>
+      </span>
+    </a>
   </section>
 
   <!-- KPI METRICS STRIP -->
@@ -530,120 +658,141 @@
   </section>
 
   <!-- INTERACTIVE SKILLS MATRIX SECTION -->
-  <section id="skills" class="py-20 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="skills" class="py-20 bg-slate-50 border-y border-slate-200 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="reveal text-center max-w-2xl mx-auto mb-14 space-y-3">
         <span class="font-mono text-xs uppercase tracking-widest text-blue-700 font-semibold">CAPABILITIES &amp; TOOLING</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Dual-Edge Skill Matrix</h2>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Structured Skills Matrix</h2>
         <p class="text-slate-600 text-sm sm:text-base">
-          Combining modern BI, SQL, and Python tooling with investigative discipline from high-compliance enterprise operations.
+          Hover any skill to see how I apply it—or click core analytics tools to jump straight to related projects.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Technical Stack Card (7 cols) -->
-        <div class="reveal lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/90 card-elevated space-y-6">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <div>
-                <h3 class="font-display font-bold text-lg text-slate-900">Technical Data Stack</h3>
-                <p class="text-xs text-slate-500 font-mono">Core Analytical &amp; Business Intelligence Tooling</p>
-              </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+        <!-- Group 1: Data Analysis -->
+        <div class="reveal p-6 rounded-2xl bg-white border border-slate-200/90 card-elevated space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600"><i class="fa-solid fa-magnifying-glass-chart w-5 text-center"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-900">Data Analysis</h3>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-600 font-medium">6 Core Modules</span>
+            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Core Strength</span>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div onclick="jumpToCategory('excel')" class="cursor-pointer p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 hover:bg-white hover:shadow-sm transition-all space-y-1.5">
-              <div class="flex items-center gap-2 font-semibold text-sm text-slate-900">
-                <i class="fa-solid fa-table text-teal-600"></i> Microsoft Excel
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div onclick="jumpToCategory('excel')" title="Formulas, XLOOKUP, PivotTables, margin & attrition analysis" class="group cursor-pointer p-3.5 rounded-xl bg-blue-50/40 border border-blue-200/90 hover:border-emerald-400 hover:bg-white transition-all">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-file-excel w-5 text-center text-emerald-600"></i>Microsoft Excel</span>
+                <span class="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Top</span>
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Formulas, XLOOKUP, PivotTables, PivotCharts, slicers, conditional formatting &amp; KPI dashboards.</p>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">XLOOKUP, PivotTables, KPI models &amp; variance tracking.</p>
             </div>
-
-            <div onclick="jumpToCategory('powerbi')" class="cursor-pointer p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-amber-300 hover:bg-white hover:shadow-sm transition-all space-y-1.5">
-              <div class="flex items-center gap-2 font-semibold text-sm text-slate-900">
-                <i class="fa-solid fa-chart-pie text-amber-600"></i> Power BI
+            <div onclick="jumpToCategory('pandas')" title="Data cleaning, EDA, RFM segmentation & outlier treatment" class="group cursor-pointer p-3.5 rounded-xl bg-indigo-50/40 border border-indigo-200/90 hover:border-indigo-400 hover:bg-white transition-all">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-brands fa-python w-5 text-center text-indigo-600"></i>Python (Pandas)</span>
+                <span class="text-[9px] font-mono font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">Top</span>
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Power Query, DAX measures, star-schema data modelling, drill-through, bookmarks &amp; visual storytelling.</p>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Data cleaning, EDA, deduplication &amp; RFM segmentation.</p>
             </div>
-
-            <div onclick="jumpToCategory('mysql')" class="cursor-pointer p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 hover:bg-white hover:shadow-sm transition-all space-y-1.5">
-              <div class="flex items-center gap-2 font-semibold text-sm text-slate-900">
-                <i class="fa-solid fa-database text-blue-700"></i> SQL (MySQL)
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Joins, CTEs, subqueries, CASE WHEN, date functions, aggregations &amp; window functions.</p>
+            <div onclick="jumpToCategory('numpy')" title="Numerical analysis, probability & Monte Carlo simulations" class="group cursor-pointer p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-violet-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-square-root-variable w-5 text-center text-violet-600"></i>NumPy</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Vectorized calculations &amp; Monte Carlo scenario modelling.</p>
             </div>
-
-            <div onclick="jumpToCategory('pandas')" class="cursor-pointer p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-indigo-300 hover:bg-white hover:shadow-sm transition-all space-y-1.5">
-              <div class="flex items-center gap-2 font-semibold text-sm text-slate-900">
-                <i class="fa-brands fa-python text-indigo-600"></i> Python (Pandas &amp; NumPy)
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Data cleaning, EDA, RFM segmentation, Matplotlib visualisation, probability &amp; Monte Carlo simulation.</p>
-            </div>
-
-            <div onclick="jumpToCategory('python-apps')" class="cursor-pointer p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-cyan-300 hover:bg-white hover:shadow-sm transition-all space-y-1.5">
-              <div class="flex items-center gap-2 font-semibold text-sm text-slate-900">
-                <i class="fa-solid fa-desktop text-sky-600"></i> Python Desktop Apps
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Tkinter GUI development integrated with MySQL databases and Pandas reporting workflows.</p>
-            </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-violet-300 hover:bg-white transition-all space-y-1.5">
-              <div class="flex items-center gap-2 font-semibold text-sm text-slate-900">
-                <i class="fa-solid fa-broom text-violet-600"></i> Data Cleaning &amp; Validation
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Deduplication, missing-value treatment, outlier detection &amp; structured QA documentation.</p>
+            <div title="Document verification, claims audit & root-cause analysis" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-teal-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-user-shield w-5 text-center text-teal-600"></i>Claims &amp; KYC Audit</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Anomaly detection, fraud checks &amp; SLA compliance.</p>
             </div>
           </div>
         </div>
 
-        <!-- Domain & Core Strengths Card (5 cols) -->
-        <div class="reveal lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/90 card-elevated space-y-6">
-          <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
-              <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <!-- Group 2: Data Visualization -->
+        <div class="reveal p-6 rounded-2xl bg-white border border-slate-200/90 card-elevated space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600"><i class="fa-solid fa-chart-pie w-5 text-center"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-900">Data Visualization</h3>
             </div>
-            <div>
-              <h3 class="font-display font-bold text-lg text-slate-900">Domain &amp; Analytical Strengths</h3>
-              <p class="text-xs text-slate-500 font-mono">2+ Years Operations &amp; Compliance Edge</p>
+            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">BI Focus</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div onclick="jumpToCategory('powerbi')" title="Star-schema models, DAX, Power Query & drill-through reports" class="group cursor-pointer p-3.5 rounded-xl bg-amber-50/40 border border-amber-200/90 hover:border-amber-400 hover:bg-white transition-all">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-chart-column w-5 text-center text-amber-600"></i>Power BI</span>
+                <span class="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">Top</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">DAX measures, Power Query &amp; executive KPI dashboards.</p>
+            </div>
+            <div onclick="jumpToCategory('excel')" title="Dynamic PivotCharts, slicers & conditional formatting" class="group cursor-pointer p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-table-cells w-5 text-center text-emerald-600"></i>Excel Dashboards</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Interactive slicers, PivotCharts &amp; automated reports.</p>
+            </div>
+            <div onclick="jumpToCategory('pandas')" title="Distribution plots, trend lines & cohort visuals" class="group cursor-pointer p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-indigo-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-chart-line w-5 text-center text-indigo-600"></i>Matplotlib</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Clean EDA histograms, trend charts &amp; segment plots.</p>
+            </div>
+            <div title="Designing clear executive summaries & decision visuals" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-bullseye w-5 text-center text-sky-600"></i>KPI Storytelling</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Translating raw metrics into stakeholder-ready views.</p>
             </div>
           </div>
+        </div>
 
-          <div class="grid grid-cols-1 gap-3.5">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 hover:bg-white transition-all flex items-start gap-3.5">
-              <i class="fa-solid fa-plane-circle-check text-blue-700 mt-1"></i>
-              <div>
-                <h4 class="font-semibold text-sm text-slate-900">Claims Investigation &amp; Eligibility</h4>
-                <p class="text-xs text-slate-600 mt-0.5">Evaluating flight delays, cancellations, denied boarding, downgrades &amp; baggage claims against strict rules.</p>
-              </div>
+        <!-- Group 3: Database Management -->
+        <div class="reveal p-6 rounded-2xl bg-white border border-slate-200/90 card-elevated space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700"><i class="fa-solid fa-database w-5 text-center"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-900">Database Management</h3>
             </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:bg-white transition-all flex items-start gap-3.5">
-              <i class="fa-solid fa-user-shield text-sky-600 mt-1"></i>
-              <div>
-                <h4 class="font-semibold text-sm text-slate-900">KYC &amp; Fraud Pattern Detection</h4>
-                <p class="text-xs text-slate-600 mt-0.5">Auditing supporting documents to isolate discrepancies, suspicious patterns, and compliance risks.</p>
+            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">SQL &amp; Apps</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div onclick="jumpToCategory('mysql')" title="Joins, CTEs, subqueries, CASE WHEN & window functions" class="group cursor-pointer p-3.5 rounded-xl bg-blue-50/40 border border-blue-200/90 hover:border-blue-400 hover:bg-white transition-all">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-database w-5 text-center text-blue-700"></i>MySQL</span>
+                <span class="text-[9px] font-mono font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">Top</span>
               </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Joins, CTEs, window functions &amp; SLA diagnostics.</p>
             </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-teal-300 hover:bg-white transition-all flex items-start gap-3.5">
-              <i class="fa-solid fa-brain text-teal-600 mt-1"></i>
-              <div>
-                <h4 class="font-semibold text-sm text-slate-900">Analytical Thinking &amp; Problem-Solving</h4>
-                <p class="text-xs text-slate-600 mt-0.5">Structured root-cause investigation and translating raw records into clear, documented findings.</p>
-              </div>
+            <div onclick="jumpToCategory('python-apps')" title="MySQL-backed Tkinter desktop inventory & payroll apps" class="group cursor-pointer p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-cyan-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-desktop w-5 text-center text-cyan-600"></i>Tkinter + MySQL</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">CRUD desktop systems with live database persistence.</p>
             </div>
+            <div title="Normalized relational tables & star-schema modelling" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-diagram-project w-5 text-center text-slate-700"></i>Data Modelling</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Fact/dimension relationships &amp; clean relational schemas.</p>
+            </div>
+            <div title="Ensuring deduplication, constraints & record accuracy" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-teal-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-shield-halved w-5 text-center text-teal-600"></i>Data Integrity</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Input validation, null checks &amp; audit-ready records.</p>
+            </div>
+          </div>
+        </div>
 
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-amber-300 hover:bg-white transition-all flex items-start gap-3.5">
-              <i class="fa-solid fa-file-contract text-amber-600 mt-1"></i>
-              <div>
-                <h4 class="font-semibold text-sm text-slate-900">Process Discipline &amp; Documentation</h4>
-                <p class="text-xs text-slate-600 mt-0.5">Maintaining high-accuracy audit logs and collaborating smoothly across operations and quality teams.</p>
-              </div>
+        <!-- Group 4: Productivity Tools -->
+        <div class="reveal p-6 rounded-2xl bg-white border border-slate-200/90 card-elevated space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-600"><i class="fa-solid fa-toolbox w-5 text-center"></i></span>
+              <h3 class="font-display font-bold text-lg text-slate-900">Productivity Tools</h3>
+            </div>
+            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Workflow</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div title="Structured project hosting, READMEs & version control" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-slate-400 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-brands fa-github w-5 text-center text-slate-900"></i>Git &amp; GitHub</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Managing 13 public repositories &amp; GitHub Pages hosting.</p>
+            </div>
+            <div title="Excel, Word & PowerPoint for business reporting" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-file-lines w-5 text-center text-blue-600"></i>MS Office Suite</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">MIS packs, executive presentations &amp; clean documentation.</p>
+            </div>
+            <div title="Reproducible Python notebooks for EDA & storytelling" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-amber-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-book-open w-5 text-center text-amber-600"></i>Jupyter Notebooks</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">Documented, step-by-step analysis pipelines &amp; outputs.</p>
+            </div>
+            <div title="Clear case documentation & SLA compliance tracking" class="group p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:bg-white transition-all">
+              <span class="flex items-center gap-2 font-semibold text-sm text-slate-900"><i class="fa-solid fa-list-check w-5 text-center text-sky-600"></i>QA &amp; SLA Tracking</span>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed opacity-85 group-hover:opacity-100">High-accuracy case logging &amp; structured escalation notes.</p>
             </div>
           </div>
         </div>
@@ -651,7 +800,6 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE & EDUCATION TIMELINE SECTION -->
   <section id="experience" class="py-20 lg:py-28 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -674,8 +822,13 @@
                   </span>
                   <span class="text-xs font-mono text-slate-500"><i class="fa-solid fa-location-dot text-blue-700 mr-1"></i>Gurugram, Haryana</span>
                 </div>
-                <h3 class="font-display font-bold text-xl text-slate-900">Process Associate</h3>
-                <p class="text-sky-700 font-semibold text-sm mb-4">IGT Solutions • Aviation Claims &amp; Operations</p>
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">IGT</div>
+                  <div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 leading-tight">Process Associate</h3>
+                    <p class="text-sky-700 font-semibold text-sm">IGT Solutions • Aviation Claims &amp; Operations</p>
+                  </div>
+                </div>
                 <ul class="space-y-2.5 text-sm text-slate-600">
                   <li class="flex items-start gap-2.5">
                     <i class="fa-solid fa-check text-blue-700 mt-1 text-xs"></i>
@@ -703,8 +856,13 @@
                   </span>
                   <span class="text-xs font-mono text-slate-500"><i class="fa-solid fa-location-dot text-teal-600 mr-1"></i>Gurugram, Haryana</span>
                 </div>
-                <h3 class="font-display font-bold text-xl text-slate-900">Senior Representative</h3>
-                <p class="text-blue-700 font-semibold text-sm mb-4">Concentrix India • KYC &amp; Fraud Compliance</p>
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">CNX</div>
+                  <div>
+                    <h3 class="font-display font-bold text-xl text-slate-900 leading-tight">Senior Representative</h3>
+                    <p class="text-blue-700 font-semibold text-sm">Concentrix India • KYC &amp; Fraud Compliance</p>
+                  </div>
+                </div>
                 <ul class="space-y-2.5 text-sm text-slate-600">
                   <li class="flex items-start gap-2.5">
                     <i class="fa-solid fa-check text-teal-600 mt-1 text-xs"></i>
@@ -750,6 +908,12 @@
                 <span class="px-2.5 py-1 rounded-md bg-white text-blue-700 border border-blue-200 font-medium">MySQL</span>
                 <span class="px-2.5 py-1 rounded-md bg-white text-indigo-700 border border-indigo-200 font-medium">Python</span>
                 <span class="px-2.5 py-1 rounded-md bg-white text-amber-700 border border-amber-200 font-medium">Power BI</span>
+              </div>
+              <div class="pt-4 mt-4 border-t border-sky-200/70 flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] text-slate-500">Credential copy on request</span>
+                <button onclick="openCertModal()" class="btn-lift inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-mono text-[11px] font-semibold shadow-sm">
+                  <i class="fa-solid fa-eye"></i> Preview Details
+                </button>
               </div>
             </div>
 
@@ -936,22 +1100,39 @@
 
   </main>
 
+  <!-- Subtle Gradient Divider -->
+  <div class="h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent"></div>
+
   <!-- FOOTER -->
-  <footer class="py-8 border-t border-slate-200 bg-white text-center sm:text-left">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
-      <div>
-        © 2026 <span class="text-slate-900 font-semibold">Mayank</span> • Data &amp; Business Analytics Portfolio.
+  <footer class="py-10 bg-white text-center sm:text-left">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-sm font-display font-bold text-slate-900">Designed and built by Mayank</div>
+          <div class="text-xs text-slate-500 font-mono">© 2026 Mayank • Rewari, Haryana, India • Last updated: December 2026</div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="btn-lift w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="btn-lift w-9 h-9 rounded-xl bg-slate-50 hover:bg-[#0A66C2] text-slate-700 hover:text-white border border-slate-200 flex items-center justify-center">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <button onclick="downloadResumePDF()" class="btn-lift px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 text-xs font-mono font-semibold flex items-center gap-1.5">
+            <i class="fa-solid fa-file-arrow-down"></i> Resume
+          </button>
+          <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="btn-lift px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-mono font-semibold flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-up text-[10px]"></i> Back to Top
+          </button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1.5">
-        <a href="https://www.linkedin.com/in/mayank-jangid-3637173a8" target="_blank" rel="noopener noreferrer" class="text-[#0A66C2] hover:underline font-medium">LinkedIn</a>
-        <span>•</span>
-        <a href="https://github.com/Mayank422197" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-medium">GitHub (13 Repos)</a>
-        <span>•</span>
-        <button onclick="downloadResumePDF()" class="text-blue-600 hover:underline font-medium">Resume (PDF)</button>
-        <span>•</span>
-        <button onclick="copyProfileLink()" class="text-slate-600 hover:text-blue-600 hover:underline font-medium">Copy Link</button>
-        <span>•</span>
-        <button onclick="toggleShortcutsModal()" class="text-slate-500 hover:text-slate-800 font-medium" title="Keyboard shortcuts (?)">Shortcuts (?)</button>
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-[11px] font-mono text-slate-500">
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <button onclick="copyProfileLink()" class="hover:text-blue-600 transition-colors"><i class="fa-solid fa-link mr-1"></i>Copy Portfolio Link</button>
+          <button onclick="copyText('Mayankmanasavi@gmail.com', 'Email address')" class="hover:text-blue-600 transition-colors"><i class="fa-regular fa-envelope mr-1"></i>Copy Email</button>
+          <button onclick="toggleShortcutsModal()" class="hover:text-blue-600 transition-colors"><i class="fa-solid fa-keyboard mr-1"></i>Shortcuts (?)</button>
+        </div>
+        <span>13 Public Case Studies Connected to GitHub</span>
       </div>
     </div>
   </footer>
@@ -1018,6 +1199,33 @@
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Contact section</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">C</kbd></div>
         <div class="flex items-center justify-between py-1.5 border-b border-slate-100"><span class="text-slate-600">Download Resume PDF</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">R</kbd></div>
         <div class="flex items-center justify-between py-1.5"><span class="text-slate-600">Close modal / navigate</span><kbd class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 border border-slate-200">Esc / ← →</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE PREVIEW MODAL -->
+  <div id="certModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-5 modal-panel-animate">
+      <div class="flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 font-mono text-[10px] font-bold text-blue-700">CREDENTIAL OVERVIEW</span>
+          <h3 id="certModalTitle" class="font-display font-extrabold text-xl text-slate-900">Data Analytics Certification</h3>
+          <a href="https://www.zillionsoftech.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-blue-600 hover:underline font-semibold">
+            Zillion Softech <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+        <button onclick="closeCertModal()" aria-label="Close certificate preview" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/60 border border-blue-200/80 space-y-3 text-sm text-slate-700">
+        <p><strong class="text-slate-900">Recipient:</strong> Mayank</p>
+        <p><strong class="text-slate-900">Core Curriculum:</strong> Microsoft Excel, SQL (MySQL), Python (Pandas &amp; NumPy), and Power BI — covering data cleaning, transformation, EDA, dashboard development, and visual storytelling.</p>
+        <p class="text-xs text-slate-500 font-mono pt-1">Official certificate document and issue date are available directly upon recruiter request.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5">
+        <button onclick="copyText('Mayankmanasavi@gmail.com', 'Email address')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-all">Request Certificate Copy</button>
+        <button onclick="closeCertModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-all">Close</button>
       </div>
     </div>
   </div>
@@ -1524,13 +1732,16 @@
       grid.innerHTML = filtered.map((project, idx) => {
         const style = accentMap[project.badgeColor];
         return `
-          <article class="card-animate-in group rounded-2xl bg-white border border-slate-200/90 ${style.borderHover} p-5 sm:p-6 flex flex-col justify-between card-elevated" style="animation-delay: ${Math.min(idx * 30, 180)}ms;">
+          <article onclick="openProjectModal('${project.id}')" class="cursor-pointer card-animate-in group rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200/90 ${style.borderHover} p-5 sm:p-6 flex flex-col justify-between card-elevated" style="animation-delay: ${Math.min(idx * 30, 180)}ms;">
             <div class="space-y-4">
-              <!-- Category & Case Study Number -->
+              <!-- Category, Featured & Case Study Number -->
               <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[11px] font-semibold ${style.badgeBg}">
-                  <i class="fa-solid ${style.icon}"></i> ${project.categoryLabel}
-                </span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[11px] font-semibold ${style.badgeBg}">
+                    <i class="fa-solid ${style.icon}"></i> ${project.categoryLabel}
+                  </span>
+                  ${['excel-1', 'pbi-1', 'mysql-1'].includes(project.id) ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-mono text-[10px] font-bold"><i class="fa-solid fa-star text-[8px]"></i>Featured</span>' : ''}
+                </div>
                 <span class="font-mono text-[11px] text-slate-400 font-semibold">#${project.num}</span>
               </div>
 
@@ -1557,13 +1768,14 @@
               </div>
 
               <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="openProjectModal('${project.id}')" class="py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${style.btnClass}">
+                <button onclick="event.stopPropagation(); openProjectModal('${project.id}')" class="btn-lift py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${style.btnClass}">
                   <span>View Details</span>
                   <i class="fa-solid fa-arrow-right text-[11px]"></i>
                 </button>
-                <a href="${projectGithubUrls[project.id]}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 hover:border-slate-900 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
+                <a onclick="event.stopPropagation()" href="${projectGithubUrls[project.id]}" target="_blank" rel="noopener noreferrer" class="btn-lift py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 hover:border-slate-900 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5">
                   <i class="fa-brands fa-github"></i>
                   <span>GitHub</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>
                 </a>
               </div>
             </div>
@@ -1946,10 +2158,10 @@
             const id = entry.target.id;
             navLinks.forEach(link => {
               if (link.dataset.nav === id) {
-                link.classList.add('text-blue-600', 'font-semibold', 'border-blue-600');
+                link.classList.add('nav-active', 'text-blue-600', 'font-semibold', 'border-blue-600');
                 link.classList.remove('border-transparent');
               } else {
-                link.classList.remove('text-blue-600', 'font-semibold', 'border-blue-600');
+                link.classList.remove('nav-active', 'text-blue-600', 'font-semibold', 'border-blue-600');
                 link.classList.add('border-transparent');
               }
             });
@@ -2091,10 +2303,10 @@
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('menu-open');
     });
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      link.addEventListener('click', () => mobileMenu.classList.remove('menu-open'));
     });
 
     // =========================================================================
@@ -2248,6 +2460,8 @@
         const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
         if (e.key === 'Escape') {
           if (scModal && !scModal.classList.contains('hidden')) toggleShortcutsModal();
+          const cm = document.getElementById('certModal');
+          if (cm && !cm.classList.contains('hidden')) closeCertModal();
           const a11yMenu = document.getElementById('a11yMenu');
           if (a11yMenu && !a11yMenu.classList.contains('hidden')) toggleA11yMenu();
           return;
@@ -2331,6 +2545,63 @@
       }
     }
 
+
+    function openCertModal() {
+      const m = document.getElementById('certModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeCertModal() {
+      const m = document.getElementById('certModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    document.getElementById('certModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'certModal') closeCertModal();
+    });
+
+    function initTypingRole() {
+      const el = document.getElementById('typingRole');
+      if (!el) return;
+      const roles = ['Data Analyst', 'MIS Executive', 'Business Analyst'];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = roles[0];
+        return;
+      }
+      let roleIdx = 0, charIdx = roles[0].length, deleting = true;
+      function step() {
+        const word = roles[roleIdx];
+        if (!deleting) {
+          charIdx++;
+          el.textContent = word.slice(0, charIdx);
+          if (charIdx === word.length) {
+            deleting = true;
+            setTimeout(step, 1700);
+            return;
+          }
+          setTimeout(step, 70);
+        } else {
+          charIdx--;
+          el.textContent = word.slice(0, charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(step, 300);
+            return;
+          }
+          setTimeout(step, 40);
+        }
+      }
+      setTimeout(step, 1800);
+    }
+
+    function hidePageLoader() {
+      const loader = document.getElementById('pageLoader');
+      if (loader) {
+        setTimeout(() => loader.classList.add('loader-done'), 220);
+      }
+    }
+
     // Initialize on DOM load
     window.addEventListener('DOMContentLoaded', () => {
       renderProjects();
@@ -2338,6 +2609,8 @@
       animateCounters();
       initScrollReveal();
       initScrollEffects();
+      hidePageLoader();
+      initTypingRole();
       initScrollSpy();
       initCustomCursor();
       initKeyboardShortcuts();
